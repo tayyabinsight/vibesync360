@@ -1,0 +1,43 @@
+{
+  "rules": {
+    "rooms": {
+      "$roomCode": {
+        ".read": "auth != null",
+        "meta": {
+          ".write": "auth != null && (!data.exists() || data.child('hostUid').val() === auth.uid)",
+          "bpm": {
+            ".validate": "newData.isNumber() && newData.val() >= 60 && newData.val() <= 180"
+          },
+          "crowdEnabled": {
+            ".validate": "newData.isBoolean()"
+          }
+        },
+        "energy": {
+          ".write": "auth != null",
+          ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100"
+        },
+        "participants": {
+          "$uid": {
+            ".write": "auth != null && ($uid === auth.uid || root.child('rooms').child($roomCode).child('meta/hostUid').val() === auth.uid)",
+            "name": {
+              ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 24"
+            }
+          }
+        },
+        "moodVotes": {
+          "$uid": {
+            ".write": "auth != null && $uid === auth.uid"
+          }
+        },
+        "reactions": {
+          "$rxId": {
+            ".write": "auth != null",
+            "emoji": {
+              ".validate": "newData.isString() && newData.val().length <= 4"
+            }
+          }
+        }
+      }
+    }
+  }
+}

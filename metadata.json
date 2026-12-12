@@ -1,0 +1,6 @@
+{
+  "name": "VibeSync 360",
+  "description": "Don't Just Feel the Vibe. Control It. Interactive browser-based music studio, AI Vibe Architect, dual-deck DJ console, and live social party arena.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
